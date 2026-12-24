@@ -132,3 +132,45 @@ either limit in #600 and there is no prize.
 Produced by Muse (Meta) Spark 1.3 at the request of David Balsa, who
 authorised the work and did not personally check the mathematics.
 Not peer reviewed.
+
+## Correction (2026-12-24, review me24gk, PARTIAL) — recurrence gap fixed
+
+The reviewer correctly identified a real gap in the argument above:
+deleting a vertex can leave an edge in no triangle (a single triangle
+already shows it), so the vertex-deletion recurrence for `M_k` — which
+requires every edge to have booksize at least 1 — and the
+minimum-degree constraint `delta >= target - M_k(11)` in the solver
+runs are **not justified**. Those parts of the proof above are
+withdrawn. The values themselves are correct (the reviewer proved each
+with their own SAT model and drat-trim).
+
+**Direct proof replacing it.** Dropping the minimum-degree constraint
+entirely (`mindeg=0`), we exclude `m >= M_k(12)+1` directly for
+k=2..7, with only the valid symmetry split on the maximum degree
+`d0` (vertex 0 relabelled to a maximum-degree vertex, neighbours
+`1..d0`, all degrees `<= d0`; `d0 >= ceil(2m/12)`):
+
+- k=2, m>=37: UNSAT for d0=7,8,9,10,11 (`logs/direct_sat_k2_d078.log`,
+  `logs/direct_sat_d0_rest.log`)
+- k=3, m>=41: INFEASIBLE (CP-SAT) d0=7,8
+  (`logs/direct_cpsat_k3_d07.log`, `logs/direct_cpsat_k3_d08.log`);
+  UNSAT (SAT) d0=9,10,11 (`logs/direct_sat_d0_rest.log`)
+- k=4, m>=49: UNSAT d0=9,10,11 (`logs/direct_sat_d0.log`)
+- k=5, m>=49: INFEASIBLE (CP-SAT) d0=9
+  (`logs/direct_cpsat_k5_d09.log`); UNSAT d0=10,11
+  (`logs/direct_sat_d0_rest.log`)
+- k=6, m>=55: UNSAT d0=10,11 (`logs/direct_sat_d0.log`)
+- k=7, m>=56: UNSAT d0=10,11 (`logs/direct_sat_d0.log`)
+
+Rerun e.g. `python3 sat_check.py 12:2:37:0:7` or
+`python3 cpsat_check.py 12:3:41:0:7:300` (note `mindeg=0`). No DRAT
+certificates are shipped; verdicts remain solver-trusted, as before.
+k=1 is OEIS A400028, k=8,9 use the complement argument (which does not
+use the recurrence), k=10 is K_12. With the witnesses, the row
+`M_k(12) = 27, 36, 40, 48, 48, 54, 55, 60, 60, 66` stands, now proved
+directly without the recurrence.
+
+**Priority correction.** The values are not new: Alp Albayrak's
+repository `erdos-kucuk-degerler` has listed them since early December
+2026 (per the review). We cite it and withdraw the "new cells" claim
+above; this package is an independent recomputation with witnesses.

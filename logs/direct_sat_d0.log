@@ -1,0 +1,14 @@
+n=12 k=7 atleast=56 mindeg=0 d0=10 vars=846 clauses=5105
+RESULT sat=False time=23.7
+n=12 k=7 atleast=56 mindeg=0 d0=11 vars=846 clauses=5093
+RESULT sat=False time=1.2
+n=12 k=4 atleast=49 mindeg=0 d0=9 vars=1335 clauses=19635
+RESULT sat=False time=1.5
+n=12 k=4 atleast=49 mindeg=0 d0=10 vars=1119 clauses=19299
+RESULT sat=False time=0.2
+n=12 k=4 atleast=49 mindeg=0 d0=11 vars=1119 clauses=19287
+RESULT sat=False time=0.5
+n=12 k=6 atleast=55 mindeg=0 d0=10 vars=891 clauses=10143
+RESULT sat=False time=1.3
+n=12 k=6 atleast=55 mindeg=0 d0=11 vars=891 clauses=10131
+RESULT sat=False time=1.8

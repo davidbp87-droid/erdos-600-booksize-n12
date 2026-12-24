@@ -1,0 +1,4 @@
+n=12 k=2 atleast=37 mindeg=0 d0=7 vars=1695 clauses=11667
+RESULT sat=False time=13.0
+n=12 k=2 atleast=37 mindeg=0 d0=8 vars=1647 clauses=11547
+RESULT sat=False time=2.1

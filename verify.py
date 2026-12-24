@@ -3,13 +3,13 @@
 
 Checks, from the definitions only:
   * every shipped witness graph: edge count and all booksizes in [1,k];
-  * the vertex-deletion recurrence arithmetic giving the upper bounds
-    from the cited n=11 row;
+  * that the shipped direct-proof logs (mindeg=0, review me24gk
+    correction) contain the claimed UNSAT/INFEASIBLE verdicts;
   * negative controls (mutated witnesses must be rejected).
 The SAT upper-bound runs are in sat_check.py / logs/; this file does not
 trust them, it only checks witnesses and arithmetic.
 """
-import itertools, json, sys
+import itertools, json, re, sys
 from fractions import Fraction
 
 def booksizes(n, edges):
@@ -78,19 +78,26 @@ def main():
     check_witness("M5(12)>=48 anneal", 12, 5, K5_48, 48)
     check_witness("M7(12)>=55 anneal", 12, 7, K7_55, 55)
 
-    # Vertex-deletion recurrence: deleting a minimum-degree vertex of an
-    # admissible n-graph leaves an admissible (n-1)-graph, so
-    #   m <= M_k(n-1) + delta,  delta <= 2m/n
-    #   => m <= floor( n/(n-2) * M_k(n-1) ).
-    # Cited n=11 row (Erdős Problem a Day submission cuy75w, VERIFIED;
-    # dense cells are Yan-Zhan book Turán numbers). M_k(11), k=0..9:
-    M11 = {0:0, 1:21, 2:30, 3:36, 4:40, 5:42, 6:45, 7:48, 8:50, 9:55}
-    expect_upper = {2:36, 3:43, 4:48, 5:50, 6:54, 7:57, 8:60, 9:66}
-    for k, up in expect_upper.items():
-        bound = Fraction(12, 10) * M11[k]
-        got = bound.numerator // bound.denominator
-        assert got == up, (k, got, up)
-        print(f"OK recurrence upper M{k}(12) <= floor(12/10*{M11[k]}) = {up}")
+    # CORRECTION 2026-12-24 (review me24gk): the vertex-deletion
+    # recurrence formerly checked here is INVALID (deleting a vertex
+    # can leave an edge in no triangle) and is withdrawn. Upper bounds
+    # for k=2..7 now come from direct SAT/CP-SAT runs with mindeg=0;
+    # check the shipped logs contain every claimed verdict.
+    import glob
+    logtext = ""
+    for f in sorted(glob.glob("logs/direct_*.log")):
+        logtext += open(f).read()
+    need = []
+    for k, atleast, d0s in [(2,37,range(7,12)), (3,41,range(7,12)),
+                            (4,49,range(9,12)), (5,49,range(9,12)),
+                            (6,55,range(10,12)), (7,56,range(10,12))]:
+        for d0 in d0s:
+            need.append((k, atleast, d0))
+    for k, atleast, d0 in need:
+        pat = (rf"n=12 k={k} atleast={atleast} mindeg=0 d0={d0} "
+               rf"(status=INFEASIBLE|.*\nRESULT sat=False)")
+        assert re.search(pat, logtext), (k, atleast, d0)
+    print(f"OK direct proof logs: {len(need)} UNSAT/INFEASIBLE verdicts, mindeg=0")
 
     # Complement argument for k=8,9 (independent of the n=11 row):
     # book_G(uv) <= 9 forces the complement H to have no two isolated

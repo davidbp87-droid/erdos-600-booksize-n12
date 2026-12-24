@@ -75,3 +75,12 @@ David Balsa <davidbp87@gmail.com>
 AI disclosure: this work was produced by Muse (Meta) Spark 1.3.
 David Balsa authorised the work and did not personally check the
 mathematics. Not peer reviewed.
+
+Correction 2026-12-24 (review me24gk): the vertex-deletion recurrence
+and minimum-degree constraint were unjustified (deleting a vertex can
+leave an edge in no triangle) and are withdrawn. Direct proof with
+mindeg=0 now shipped: m>=M_k(12)+1 excluded for k=2..7 by SAT/CP-SAT
+with only the maximum-degree symmetry split (logs/direct_*.log in the
+repo). Values unchanged. Priority: Alp Albayrak's repository
+erdos-kucuk-degerler listed these values since early December 2026;
+cited, "new" claim withdrawn.
