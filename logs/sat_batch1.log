@@ -1,0 +1,15 @@
+n=12 k=3 atleast=42 mindeg=6 d0=10 vars=1654 clauses=17595
+RESULT sat=False time=0.1
+n=12 k=3 atleast=42 mindeg=6 d0=11 vars=1654 clauses=17583
+RESULT sat=False time=0.1
+n=12 k=3 atleast=41 mindeg=5 d0=10 vars=1671 clauses=17603
+RESULT sat=False time=0.4
+n=12 k=3 atleast=41 mindeg=5 d0=11 vars=1671 clauses=17591
+RESULT sat=False time=0.0
+n=12 k=5 atleast=50 mindeg=8 d0=9 vars=1590 clauses=17435
+RESULT sat=False time=10.1
+n=12 k=5 atleast=50 mindeg=8 d0=10 vars=1374 clauses=17099
+RESULT sat=False time=0.0
+n=12 k=5 atleast=50 mindeg=8 d0=11 vars=1374 clauses=17087
+RESULT sat=False time=0.0
+n=12 k=5 atleast=49 mindeg=7 d0=9 vars=1671 clauses=17571
